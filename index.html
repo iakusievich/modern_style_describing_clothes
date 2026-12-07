@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Style & Describing Clothes — B1 English Lesson</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            beigeBg: '#F7F4EF',
+            cardBg: '#FDFBF7',
+            sandBorder: '#E5DDD0',
+            espresso: '#2C2621',
+            taupe: '#6E655D',
+            terracotta: '#B5835A',
+            terracottaDark: '#9A6B44',
+            sage: '#5B7A5E',
+            sageLight: '#EEF3EE',
+            warmHover: '#EFEAE1',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F4EF;
+      color: #2C2621;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    h1, h2, h3, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F4EF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5CBBF;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B5835A;
+    }
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Inline Vocab Tooltip in Reading */
+    .vocab-highlight {
+      position: relative;
+      display: inline-block;
+      border-bottom: 1.5px dashed #B5835A;
+      color: #9A6B44;
+      font-weight: 600;
+      cursor: help;
+      padding: 0 2px;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+    .vocab-highlight:hover, .vocab-highlight:focus {
+      background-color: #EFEAE1;
+    }
+    .vocab-tooltip {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      width: 230px;
+      background-color: #2C2621;
+      color: #FDFBF7;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(44, 38, 33, 0.25);
+      z-index: 50;
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+    .vocab-highlight:hover .vocab-tooltip,
+    .vocab-highlight:focus .vocab-tooltip {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    /* Teacher Notes Visibility */
+    body:not(.teacher-mode) .teacher-note {
+      display: none !important;
+    }
+    /* Hide scrollbar for horizontal stage nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-espresso">
+
+  <!-- Sticky Top Navigation & Progress Header -->
+  <header class="sticky top-0 z-40 bg-beigeBg/95 backdrop-blur-md border-b border-sandBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand / Lesson Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="inline-flex items-center justify-center px-2.5 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-terracotta/15 text-terracottaDark border border-terracotta/30 shrink-0">
+            CEFR B1
+          </span>
+          <span class="font-editorial text-xl sm:text-2xl font-semibold tracking-tight text-espresso truncate">
+            Modern Style &amp; Describing Clothes
+          </span>
+        </div>
+
+        <!-- Controls: Progress & Teacher Mode Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div class="hidden md:flex items-center gap-2 text-xs text-taupe bg-cardBg px-3 py-1.5 rounded-full border border-sandBorder">
+            <span>Progress:</span>
+            <span id="progress-label" class="font-semibold text-espresso">Stage 1 / 9</span>
+          </div>
+          <button
+            id="teacher-toggle-btn"
+            type="button"
+            onclick="toggleTeacherMode()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-full border border-sandBorder bg-cardBg text-espresso hover:bg-warmHover transition shadow-xs cursor-pointer"
+            aria-pressed="false"
+          >
+            <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span id="teacher-toggle-text">Teacher Notes</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage Stepper Navigation -->
+      <nav aria-label="Lesson stages" class="flex items-center gap-1.5 pb-3 overflow-x-auto no-scrollbar">
+        <a href="#stage-1" data-stage="1" class="stage-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-espresso text-cardBg transition">1. Warm-up</a>
+        <a href="#stage-2" data-stage="2" class="stage-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-cardBg text-taupe border border-sandBorder hover:bg-warmHover transition">2. Intro Hook</a>
+        <a href="#stage-3" data-stage="3" class="stage-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-cardBg text-taupe border border-sandBorder hover:bg-warmHover transition">3. Vocabulary</a>
+        <a href="#stage-4" data-stage="4" class="stage-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-cardBg text-taupe border border-sandBorder hover:bg-warmHover transition">4. Pre-Reading</a>
+        <a href="#stage-5" data-stage="5" class="stage-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-cardBg text-taupe border border-sandBorder hover:bg-warmHover transition">5. Reading</a>
+        <a href="#stage-6" data-stage="6" class="stage-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-cardBg text-taupe border border-sandBorder hover:bg-warmHover transition">6. Post-Reading</a>
+        <a href="#stage-7" data-stage="7" class="stage-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-cardBg text-taupe border border-sandBorder hover:bg-warmHover transition">7. Video Tasks</a>
+        <a href="#stage-8" data-stage="8" class="stage-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-cardBg text-taupe border border-sandBorder hover:bg-warmHover transition">8. Speaking</a>
+        <a href="#stage-9" data-stage="9" class="stage-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-cardBg text-taupe border border-sandBorder hover:bg-warmHover transition">9. Wrap-up</a>
+      </nav>
+    </div>
+    <!-- Subtle Progress Bar -->
+    <div class="w-full h-1 bg-sandBorder/60">
+      <div id="scroll-progress-bar" class="h-full bg-terracotta transition-all duration-200" style="width: 11%;"></div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-espresso text-cardBg px-5 py-3 rounded-2xl shadow-lg border border-terracotta/40 flex items-center gap-3 text-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-sage"></span>
+      <span id="toast-message">Action saved!</span>
+    </div>
+  </div>
+
+  <!-- Main Lesson Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+    <!-- Editorial Hero Banner -->
+    <section class="bg-cardBg border border-sandBorder rounded-3xl p-7 sm:p-10 shadow-xs relative overflow-hidden">
+      <div class="max-w-3xl space-y-4">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-widest text-terracotta">
+          <span>Interactive ESL Module</span>
+          <span>•</span>
+          <span>60–75 Minutes</span>
+          <span>•</span>
+          <span>Speaking, Reading &amp; Video</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-semibold text-espresso leading-tight">
+          Beyond “Nice” &amp; “Baggy”: The Language of Modern Style
+        </h1>
+        <p class="text-taupe text-base sm:text-lg leading-relaxed">
+          Learn how to describe silhouettes, textures, and seasonal fashion trends with precision. Explore editorial vocabulary, analyze runway and street-style shorts, and curate outfits like a stylist.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3 text-xs text-espresso">
+          <span class="px-3 py-1.5 rounded-full bg-beigeBg border border-sandBorder"><strong>Focus:</strong> Fit, Silhouette &amp; Fabric Texture</span>
+          <span class="px-3 py-1.5 rounded-full bg-beigeBg border border-sandBorder"><strong>Skills:</strong> Lexical Expansion &amp; Visual Observation</span>
+        </div>
+      </div>
+
+      <!-- Teacher Methodology Overview -->
+      <div class="teacher-note mt-6 p-4 rounded-2xl bg-sageLight border border-sage/30 text-sm text-espresso space-y-1.5">
+        <p class="font-semibold text-sage flex items-center gap-2">
+          <span>Teacher’s Lesson Plan Overview</span>
+        </p>
+        <p class="text-taupe">
+          <strong>Aim:</strong> By the end of this lesson, B1 learners will accurately use 10 modern fashion lexis items (e.g., <em>loose/oversized, tight/fitted, faux fur trim, fringe, statement coat, elevated basics</em>) to evaluate outfits and discuss 2026/2027 runway trends. Toggle <strong>Teacher Notes</strong> at any time to reveal answer keys, CCQs (Concept Checking Questions), and timing guidance.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1: WARM-UP                                          -->
+    <!-- ========================================================= -->
+    <section id="stage-1" data-section="1" class="scroll-mt-32 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-sandBorder pb-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Stage 01 • 5–7 Mins</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-espresso">Warm-up: Wardrobe Check &amp; Style Vibe</h2>
+        </div>
+        <span class="text-xs text-taupe">Vote &amp; discuss your daily dressing habits</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Poll Card 1 -->
+        <div class="bg-cardBg border border-sandBorder rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">01 / Comfort vs. Aesthetics</span>
+            <h3 class="text-2xl font-semibold text-espresso">How do you choose your outfit in the morning?</h3>
+            <p class="text-sm text-taupe">Click your option, then explain why to your partner or teacher.</p>
+          </div>
+          <div class="space-y-2.5" id="poll-1">
+            <button type="button" onclick="selectPoll('poll-1', this, '72% of B1 students agree: comfort comes first!')" class="w-full text-left p-3 rounded-xl border border-sandBorder bg-beigeBg hover:bg-warmHover text-sm font-medium transition cursor-pointer">
+              A. Comfort first — soft, relaxed clothes always win.
+            </button>
+            <button type="button" onclick="selectPoll('poll-1', this, '28% love dressing up — style boosts confidence!')" class="w-full text-left p-3 rounded-xl border border-sandBorder bg-beigeBg hover:bg-warmHover text-sm font-medium transition cursor-pointer">
+              B. Aesthetics first — I’ll wear tight or structured clothes if they look sharp.
+            </button>
+          </div>
+          <p class="poll-feedback text-xs font-medium text-sage hidden"></p>
+        </div>
+
+        <!-- Poll Card 2 -->
+        <div class="bg-cardBg border border-sandBorder rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">02 / The 5-Minute Rule</span>
+            <h3 class="text-2xl font-semibold text-espresso">Look at what you’re wearing right now.</h3>
+            <p class="text-sm text-taupe">Describe three items you have on using any English adjectives you already know.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-beigeBg border border-sandBorder space-y-2">
+            <p class="text-xs font-semibold text-taupe uppercase">Starter Prompts:</p>
+            <ul class="text-sm text-espresso space-y-1 list-disc list-inside">
+              <li>“Today I’m wearing a…”</li>
+              <li>“The material feels…”</li>
+              <li>“I bought it because…”</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Poll Card 3 -->
+        <div class="bg-cardBg border border-sandBorder rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">03 / Statement Piece</span>
+            <h3 class="text-2xl font-semibold text-espresso">What is your favorite cold-weather item?</h3>
+            <p class="text-sm text-taupe">Pick the item you couldn’t survive autumn/winter without.</p>
+          </div>
+          <div class="space-y-2" id="poll-3">
+            <button type="button" onclick="selectPoll('poll-3', this, 'Coats are the easiest way to elevate a simple outfit!')" class="w-full text-left p-3 rounded-xl border border-sandBorder bg-beigeBg hover:bg-warmHover text-sm font-medium transition cursor-pointer">
+              A dramatic long coat or jacket
+            </button>
+            <button type="button" onclick="selectPoll('poll-3', this, 'Knitwear adds instant warmth and texture!')" class="w-full text-left p-3 rounded-xl border border-sandBorder bg-beigeBg hover:bg-warmHover text-sm font-medium transition cursor-pointer">
+              A chunky knit sweater or cardigan
+            </button>
+            <button type="button" onclick="selectPoll('poll-3', this, 'Great footwear grounds any silhouette!')" class="w-full text-left p-3 rounded-xl border border-sandBorder bg-beigeBg hover:bg-warmHover text-sm font-medium transition cursor-pointer">
+              Leather boots &amp; textured accessories
+            </button>
+          </div>
+          <p class="poll-feedback text-xs font-medium text-sage hidden"></p>
+        </div>
+      </div>
+
+      <div class="teacher-note p-4 rounded-2xl bg-sageLight border border-sage/30 text-sm text-espresso">
+        <strong>Teacher Note (Warm-up):</strong> Note down basic adjectives the student uses in Card 2 (e.g., <em>big, small, nice, warm, black</em>). You will circle back to upgrade these words in Stage 3!
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2: INTRO TO THE TOPIC (EXCITING HOOK)               -->
+    <!-- ========================================================= -->
+    <section id="stage-2" data-section="2" class="scroll-mt-32 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-sandBorder pb-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Stage 02 • 5–8 Mins</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-espresso">Intro: The Silent Language of Fashion</h2>
+        </div>
+        <span class="text-xs text-taupe">Interactive Style Moodboard Match</span>
+      </div>
+
+      <div class="bg-cardBg border border-sandBorder rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="max-w-3xl space-y-3">
+          <p class="text-base sm:text-lg text-espresso leading-relaxed">
+            Before you even say <em>“Hello,”</em> your clothes have already introduced you. Fashion psychologists call this <strong>enclothed cognition</strong>—the idea that the shape (silhouette) and feel (texture) of our clothes change both how others see us and how confident we feel.
+          </p>
+          <p class="text-sm text-taupe">
+            <strong>Interactive Hook:</strong> Click an aesthetic card on the left, then click its matching wardrobe formula on the right to unlock all 4 modern style profiles.
+          </p>
+        </div>
+
+        <!-- Moodboard Interactive Match -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <!-- Left: Aesthetics -->
+          <div class="space-y-3" id="moodboard-left">
+            <p class="text-xs font-semibold uppercase tracking-wider text-taupe">1. Select a Modern Aesthetic</p>
+            <button type="button" data-match="minimalist" onclick="selectMoodLeft(this)" class="mood-left w-full text-left p-4 rounded-2xl border border-sandBorder bg-beigeBg hover:bg-warmHover transition cursor-pointer flex items-center justify-between">
+              <div>
+                <span class="block font-editorial text-xl font-semibold text-espresso">Minimalist Chic</span>
+                <span class="text-xs text-taupe">Clean lines, calm palette, zero clutter</span>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cardBg border border-sandBorder">01</span>
+            </button>
+
+            <button type="button" data-match="streetwear" onclick="selectMoodLeft(this)" class="mood-left w-full text-left p-4 rounded-2xl border border-sandBorder bg-beigeBg hover:bg-warmHover transition cursor-pointer flex items-center justify-between">
+              <div>
+                <span class="block font-editorial text-xl font-semibold text-espresso">Streetwear Oversized</span>
+                <span class="text-xs text-taupe">Relaxed volume, effortless urban energy</span>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cardBg border border-sandBorder">02</span>
+            </button>
+
+            <button type="button" data-match="elevated" onclick="selectMoodLeft(this)" class="mood-left w-full text-left p-4 rounded-2xl border border-sandBorder bg-beigeBg hover:bg-warmHover transition cursor-pointer flex items-center justify-between">
+              <div>
+                <span class="block font-editorial text-xl font-semibold text-espresso">Elevated Basics</span>
+                <span class="text-xs text-taupe">Everyday staples upgraded with luxury details</span>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cardBg border border-sandBorder">03</span>
+            </button>
+
+            <button type="button" data-match="maximalist" onclick="selectMoodLeft(this)" class="mood-left w-full text-left p-4 rounded-2xl border border-sandBorder bg-beigeBg hover:bg-warmHover transition cursor-pointer flex items-center justify-between">
+              <div>
+                <span class="block font-editorial text-xl font-semibold text-espresso">Maximalist Texture</span>
+                <span class="text-xs text-taupe">Rich fabrics, movement, bold visual storytelling</span>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cardBg border border-sandBorder">04</span>
+            </button>
+          </div>
+
+          <!-- Right: Wardrobe Formulas -->
+          <div class="space-y-3" id="moodboard-right">
+            <p class="text-xs font-semibold uppercase tracking-wider text-taupe">2. Match the Wardrobe Formula</p>
+            <button type="button" data-match="elevated" onclick="selectMoodRight(this)" class="mood-right w-full text-left p-4 rounded-2xl border border-sandBorder bg-beigeBg hover:bg-warmHover transition cursor-pointer">
+              <p class="text-sm text-espresso">A crisp white T-shirt and straight jeans paired with a dramatic <strong>statement coat</strong> with <strong>faux fur trim</strong>.</p>
+            </button>
+
+            <button type="button" data-match="maximalist" onclick="selectMoodRight(this)" class="mood-right w-full text-left p-4 rounded-2xl border border-sandBorder bg-beigeBg hover:bg-warmHover transition cursor-pointer">
+              <p class="text-sm text-espresso">Mixing vintage <strong>tapestry print</strong> jackets, swaying <strong>fringe</strong> bags, and heavily <strong>textured</strong> knits.</p>
+            </button>
+
+            <button type="button" data-match="minimalist" onclick="selectMoodRight(this)" class="mood-right w-full text-left p-4 rounded-2xl border border-sandBorder bg-beigeBg hover:bg-warmHover transition cursor-pointer">
+              <p class="text-sm text-espresso">A head-to-toe <strong>monochrome</strong> cream or black outfit with a <strong>fitted</strong>, sleek silhouette.</p>
+            </button>
+
+            <button type="button" data-match="streetwear" onclick="selectMoodRight(this)" class="mood-right w-full text-left p-4 rounded-2xl border border-sandBorder bg-beigeBg hover:bg-warmHover transition cursor-pointer">
+              <p class="text-sm text-espresso">A <strong>loose</strong>, boxy blazer layered over a wide hoodie and relaxed trousers.</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <p id="moodboard-status" class="text-sm font-medium text-taupe">Matches completed: <span id="mood-count" class="text-espresso font-semibold">0</span> / 4</p>
+          <button type="button" onclick="resetMoodboard()" class="text-xs font-medium text-terracotta hover:text-terracottaDark underline cursor-pointer">Reset Match</button>
+        </div>
+      </div>
+
+      <div class="teacher-note p-4 rounded-2xl bg-sageLight border border-sage/30 text-sm text-espresso">
+        <strong>Teacher Note (Hook):</strong> Ask the student: <em>“Which of these 4 aesthetics feels closest to your personal style, and which one would you never wear?”</em> This naturally primes the target vocabulary visible in bold.
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 3: VOCABULARY + CONTROLLED/SEMI/FREER PRACTICE      -->
+    <!-- ========================================================= -->
+    <section id="stage-3" data-section="3" class="scroll-mt-32 space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-sandBorder pb-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Stage 03 • 20 Mins</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-espresso">Vocabulary &amp; Progressive Practice</h2>
+        </div>
+        <span class="text-xs text-taupe">Click any card to flip for definition &amp; example</span>
+      </div>
+
+      <!-- 3A: Interactive Flashcards (10 Target Words) -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-2xl font-semibold text-espresso">Part A: Core Style Lexis (10 Key Terms)</h3>
+          <button type="button" onclick="flipAllCards()" class="px-3.5 py-1.5 text-xs font-medium rounded-full bg-cardBg border border-sandBorder hover:bg-warmHover transition cursor-pointer">
+            Flip All Cards
+          </button>
+        </div>
+
+        <div id="flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <div class="teacher-note p-4 rounded-2xl bg-sageLight border border-sage/30 text-sm text-espresso space-y-1">
+        <p><strong>Teacher Note (CCQs for Lexis):</strong></p>
+        <ul class="list-disc list-inside text-taupe space-y-1">
+          <li><strong>Loose / Oversized vs. Tight / Fitted:</strong> <em>“Does a tight sweater have extra room inside?”</em> (No). <em>“Is ‘oversized’ usually an accident or an intentional fashion choice?”</em> (Intentional).</li>
+          <li><strong>Faux fur trim:</strong> Explain that <em>faux</em> (/fəʊ/) is a French loanword meaning artificial/fake, and <em>trim</em> is the decorative border on collars or cuffs.</li>
+          <li><strong>Monochrome:</strong> <em>“If I wear a black turtleneck, black trousers, and black boots, what is this called?”</em> (Monochrome).</li>
+        </ul>
+      </div>
+
+      <!-- 3B: Controlled Practice (8-Item Gap Fill) -->
+      <div class="bg-cardBg border border-sandBorder rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Part B • Controlled Practice</span>
+            <h3 class="text-2xl sm:text-3xl font-semibold text-espresso">Complete the Fashion Sentences</h3>
+            <p class="text-sm text-taupe">Choose the most accurate word or phrase from each dropdown menu.</p>
+          </div>
+          <span id="controlled-score" class="hidden px-4 py-1.5 rounded-full text-sm font-semibold bg-sageLight text-sage border border-sage/30"></span>
+        </div>
+
+        <div id="controlled-questions" class="space-y-4 text-sm sm:text-base text-espresso">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="button" onclick="checkControlled()" class="px-5 py-2.5 rounded-full bg-espresso text-cardBg text-sm font-medium hover:bg-terracottaDark transition cursor-pointer">
+            Check Answers
+          </button>
+          <button type="button" onclick="resetControlled()" class="px-4 py-2.5 rounded-full bg-beigeBg border border-sandBorder text-espresso text-sm font-medium hover:bg-warmHover transition cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- 3C: Semi-Controlled Practice (Outfit Upgrade Transformation) -->
+      <div class="bg-cardBg border border-sandBorder rounded-3xl p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Part C • Semi-Controlled Practice</span>
+          <h3 class="text-2xl sm:text-3xl font-semibold text-espresso">“Outfit Upgrade” Sentence Transformation</h3>
+          <p class="text-sm text-taupe">Rewrite these basic B1 descriptions using the target prompts in brackets so they sound like a fashion editor wrote them.</p>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Item 1 -->
+          <div class="p-4 rounded-2xl bg-beigeBg border border-sandBorder space-y-3">
+            <p class="text-sm text-espresso">
+              <strong>1. Basic:</strong> “She is wearing a very big grey coat and very small black jeans.”
+              <span class="text-terracotta font-medium block sm:inline sm:ml-2">[Use: <em>oversized</em> + <em>tight / fitted</em>]</span>
+            </p>
+            <input type="text" placeholder="Type your upgraded sentence here..." class="w-full px-4 py-2.5 rounded-xl bg-cardBg border border-sandBorder text-sm focus:outline-none focus:border-terracotta" />
+            <details class="text-xs text-sage">
+              <summary class="cursor-pointer font-semibold hover:underline">Show Model Answer</summary>
+              <p class="mt-1.5 text-espresso bg-sageLight p-2.5 rounded-lg">“She is wearing an <strong>oversized</strong> grey coat paired with <strong>fitted</strong> (or <strong>tight</strong>) black jeans.”</p>
+            </details>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="p-4 rounded-2xl bg-beigeBg border border-sandBorder space-y-3">
+            <p class="text-sm text-espresso">
+              <strong>2. Basic:</strong> “I love this jacket because it has soft fake fur on the collar and hanging strings on the sleeves.”
+              <span class="text-terracotta font-medium block sm:inline sm:ml-2">[Use: <em>faux fur trim</em> + <em>fringe</em>]</span>
+            </p>
+            <input type="text" placeholder="Type your upgraded sentence here..." class="w-full px-4 py-2.5 rounded-xl bg-cardBg border border-sandBorder text-sm focus:outline-none focus:border-terracotta" />
+            <details class="text-xs text-sage">
+              <summary class="cursor-pointer font-semibold hover:underline">Show Model Answer</summary>
+              <p class="mt-1.5 text-espresso bg-sageLight p-2.5 rounded-lg">“I love this jacket because it has soft <strong>faux fur trim</strong> on the collar and <strong>fringe</strong> details on the sleeves.”</p>
+            </details>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="p-4 rounded-2xl bg-beigeBg border border-sandBorder space-y-3">
+            <p class="text-sm text-espresso">
+              <strong>3. Basic:</strong> “Simple everyday clothes look much better when you wear one color from head to toe.”
+              <span class="text-terracotta font-medium block sm:inline sm:ml-2">[Use: <em>elevated basics</em> + <em>monochrome</em>]</span>
+            </p>
+            <input type="text" placeholder="Type your upgraded sentence here..." class="w-full px-4 py-2.5 rounded-xl bg-cardBg border border-sandBorder text-sm focus:outline-none focus:border-terracotta" />
+            <details class="text-xs text-sage">
+              <summary class="cursor-pointer font-semibold hover:underline">Show Model Answer</summary>
+              <p class="mt-1.5 text-espresso bg-sageLight p-2.5 rounded-lg">“<strong>Elevated basics</strong> look effortlessly chic when you style them in a <strong>monochrome</strong> palette.”</p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D: Freer Practice (Stylist Challenge) -->
+      <div class="bg-cardBg border border-sandBorder rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Part D • Freer Practice</span>
+            <h3 class="text-2xl sm:text-3xl font-semibold text-espresso">The Personal Stylist Challenge</h3>
+            <p class="text-sm text-taupe">Pick one client scenario below and design an outfit for them using <strong>at least 5 target words</strong>.</p>
+          </div>
+          <!-- Mini Speaking Timer -->
+          <div class="flex items-center gap-2 bg-beigeBg px-3.5 py-2 rounded-full border border-sandBorder">
+            <span id="timer-display" class="font-mono text-sm font-semibold text-espresso">01:30</span>
+            <button type="button" onclick="toggleTimer()" id="timer-btn" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-terracotta text-cardBg hover:bg-terracottaDark transition cursor-pointer">
+              Start Timer
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-beigeBg border border-sandBorder space-y-2">
+            <span class="text-xs font-bold uppercase text-terracotta">Client 01 • Autumn Gallery</span>
+            <h4 class="font-editorial text-xl font-semibold text-espresso">The Art Opening</h4>
+            <p class="text-xs text-taupe leading-relaxed">Your client is attending an evening art exhibition in November. They want to look creative, warm, and memorable without wearing bright neon colors.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-beigeBg border border-sandBorder space-y-2">
+            <span class="text-xs font-bold uppercase text-terracotta">Client 02 • Weekend Brunch</span>
+            <h4 class="font-editorial text-xl font-semibold text-espresso">Cozy Coffee Date</h4>
+            <p class="text-xs text-taupe leading-relaxed">Your client is meeting friends at a minimalist café. They want maximum comfort, relaxed silhouettes, and subtle luxury.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-beigeBg border border-sandBorder space-y-2">
+            <span class="text-xs font-bold uppercase text-terracotta">Client 03 • Creative Agency</span>
+            <h4 class="font-editorial text-xl font-semibold text-espresso">The Design Interview</h4>
+            <p class="text-xs text-taupe leading-relaxed">Your client is interviewing at a modern architecture studio. They need a sharp, confident look that balances tailored and relaxed pieces.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Word Checklist for Freer Task -->
+        <div class="p-4 rounded-2xl bg-beigeBg/70 border border-sandBorder space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-wider text-taupe">Tick off the words as you use them in your description:</p>
+          <div id="stylist-checklist" class="flex flex-wrap gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 4: PRE-READING                                      -->
+    <!-- ========================================================= -->
+    <section id="stage-4" data-section="4" class="scroll-mt-32 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-sandBorder pb-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Stage 04 • 4–5 Mins</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-espresso">Pre-Reading: Predict the Trend</h2>
+        </div>
+        <span class="text-xs text-taupe">Activate your ideas before reading</span>
+      </div>
+
+      <div class="bg-cardBg border border-sandBorder rounded-3xl p-6 sm:p-8 space-y-5">
+        <p class="text-sm sm:text-base text-taupe">
+          You are about to read a fashion editorial titled <strong class="text-espresso">“Beyond Fast Fashion: How Texture and Silhouette Define Modern Style.”</strong> Before reading, discuss these three questions:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-beigeBg border border-sandBorder space-y-2">
+            <span class="text-xs font-bold text-terracotta">Question 01</span>
+            <p class="text-sm font-medium text-espresso">Why do you think oversized, loose coats have become more popular than tight winter jackets in recent years?</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-beigeBg border border-sandBorder space-y-2">
+            <span class="text-xs font-bold text-terracotta">Question 02</span>
+            <p class="text-sm font-medium text-espresso">What makes a simple outfit look “elevated” and expensive even if the clothes are basic?</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-beigeBg border border-sandBorder space-y-2">
+            <span class="text-xs font-bold text-terracotta">Question 03</span>
+            <p class="text-sm font-medium text-espresso">When people wear all-black or all-beige (monochrome), what stops the outfit from looking boring?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 5: READING (EDITORIAL ARTICLE WITH TARGET LEXIS)    -->
+    <!-- ========================================================= -->
+    <section id="stage-5" data-section="5" class="scroll-mt-32 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-sandBorder pb-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Stage 05 • 8–10 Mins</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-espresso">Reading: Editorial Feature</h2>
+        </div>
+        <span class="text-xs text-taupe">Hover or tap any highlighted term for its B1 definition</span>
+      </div>
+
+      <article class="bg-cardBg border border-sandBorder rounded-3xl p-7 sm:p-11 shadow-xs space-y-6">
+        <header class="border-b border-sandBorder pb-6 space-y-3">
+          <div class="flex items-center gap-3 text-xs uppercase tracking-widest text-terracotta font-semibold">
+            <span>Style &amp; Culture Journal</span>
+            <span>•</span>
+            <span>3 Min Read</span>
+          </div>
+          <h3 class="text-3xl sm:text-4xl font-semibold text-espresso leading-tight">
+            Beyond Fast Fashion: How Texture and Silhouette Define Modern Style
+          </h3>
+          <p class="text-sm italic text-taupe">
+            Why today’s smartest wardrobes focus on proportion, tactile fabrics, and one unforgettable outer layer.
+          </p>
+        </header>
+
+        <div class="space-y-5 text-base sm:text-[17px] leading-relaxed text-espresso">
+          <p>
+            For decades, fashion trends moved at exhausting speed, encouraging shoppers to buy cheap, disposable items every few weeks. Today, however, a quieter and more thoughtful shift is taking place. Instead of chasing loud logos, modern stylists focus on two timeless elements: <strong>silhouette</strong> (the shape an outfit creates on the body) and <strong>texture</strong> (how a fabric feels and catches the light).
+          </p>
+
+          <p>
+            The golden rule of contemporary dressing is balancing proportions. If you choose a
+            <span class="vocab-highlight" tabindex="0">loose<span class="vocab-tooltip"><strong>loose / oversized:</strong> Not tight; fitting generously with extra space for comfort and volume.</span></span>,
+            <span class="vocab-highlight" tabindex="0">oversized<span class="vocab-tooltip"><strong>oversized:</strong> Intentionally designed to be much larger than standard fit for a relaxed, modern silhouette.</span></span>
+            wool blazer or wide-leg trousers on one half of your body, stylists often pair it with something
+            <span class="vocab-highlight" tabindex="0">fitted<span class="vocab-tooltip"><strong>tight / fitted:</strong> Close to the body, showing your natural shape without extra fabric.</span></span>
+            or
+            <span class="vocab-highlight" tabindex="0">tight<span class="vocab-tooltip"><strong>tight:</strong> Fitting very closely against the skin.</span></span>
+            on the other—such as a sleek ribbed turtleneck. This contrast creates a clean, intentional shape rather than looking messy.
+          </p>
+
+          <p>
+            Color palettes have also calmed down. Wearing a
+            <span class="vocab-highlight" tabindex="0">monochrome<span class="vocab-tooltip"><strong>monochrome:</strong> An outfit styled entirely in a single color or different shades of that same color.</span></span>
+            outfit—for example, dressing head-to-toe in warm sand, espresso brown, or classic black—instantly makes
+            <span class="vocab-highlight" tabindex="0">elevated basics<span class="vocab-tooltip"><strong>elevated basics:</strong> Simple, everyday essentials (like a white tee or jeans) made with higher quality or styled thoughtfully.</span></span>
+            look refined. When you remove bright colors, the human eye naturally notices fabric quality. A smooth
+            <span class="vocab-highlight" tabindex="0">leather<span class="vocab-tooltip"><strong>leather:</strong> Strong, smooth material made from animal skin (or vegan alternatives) used for jackets, boots, and bags.</span></span>
+            trench coat worn over a chunky,
+            <span class="vocab-highlight" tabindex="0">textured<span class="vocab-tooltip"><strong>textured:</strong> Having a surface you can feel—such as cable-knit wool, bouclé, or velvet—rather than flat cotton.</span></span>
+            knit sweater feels rich and interesting even without a single splash of neon.
+          </p>
+
+          <p>
+            Finally, cold-weather fashion proves that outerwear does all the heavy lifting. As fashion commentators often joke, once winter arrives, your top barely matters because nobody sees it under a dramatic
+            <span class="vocab-highlight" tabindex="0">statement coat<span class="vocab-tooltip"><strong>statement coat:</strong> A bold, eye-catching coat that serves as the main focal point of an entire outfit.</span></span>.
+            Designers are currently celebrating vintage warmth and movement: think tailored wool coats finished with plush
+            <span class="vocab-highlight" tabindex="0">faux fur trim<span class="vocab-tooltip"><strong>faux fur trim:</strong> Decorative artificial fur sewn along the collar, cuffs, or edges of a garment.</span></span>,
+            swaying
+            <span class="vocab-highlight" tabindex="0">fringe<span class="vocab-tooltip"><strong>fringe / tassel:</strong> Decorative hanging threads or strips of fabric/leather that move as you walk.</span></span>
+            along scarves and hems, and ornate
+            <span class="vocab-highlight" tabindex="0">tapestry print<span class="vocab-tooltip"><strong>tapestry print:</strong> A rich, woven floral or historical pattern inspired by antique wall hangings.</span></span>
+            jackets that turn an ordinary walk down the street into a personal runway.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 6: POST-READING                                     -->
+    <!-- ========================================================= -->
+    <section id="stage-6" data-section="6" class="scroll-mt-32 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-sandBorder pb-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Stage 06 • 8 Mins</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-espresso">Post-Reading: Comprehension &amp; Reflection</h2>
+        </div>
+        <span class="text-xs text-taupe">Check your understanding of the article</span>
+      </div>
+
+      <div class="bg-cardBg border border-sandBorder rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-2xl font-semibold text-espresso">True, False, or Not Given?</h3>
+          <span id="reading-score" class="hidden px-4 py-1.5 rounded-full text-sm font-semibold bg-sageLight text-sage border border-sage/30"></span>
+        </div>
+
+        <div id="reading-quiz-container" class="space-y-4">
+          <!-- Populated via JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="checkReadingQuiz()" class="px-5 py-2.5 rounded-full bg-espresso text-cardBg text-sm font-medium hover:bg-terracottaDark transition cursor-pointer">
+            Verify Comprehension
+          </button>
+          <button type="button" onclick="resetReadingQuiz()" class="px-4 py-2.5 rounded-full bg-beigeBg border border-sandBorder text-espresso text-sm font-medium hover:bg-warmHover transition cursor-pointer">
+            Reset
+          </button>
+        </div>
+
+        <!-- Critical Thinking Prompt -->
+        <div class="pt-4 border-t border-sandBorder space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Critical Thinking Discussion</span>
+          <p class="text-sm sm:text-base text-espresso">
+            Do you agree with the article’s “golden rule” of pairing one <strong>loose/oversized</strong> item with one <strong>fitted</strong> item, or do you prefer wearing oversized clothes from head to toe? Explain why!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 7: TASKS TO VIDEO (YOUTUBE SHORTS INTEGRATION)      -->
+    <!-- ========================================================= -->
+    <section id="stage-7" data-section="7" class="scroll-mt-32 space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-sandBorder pb-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Stage 07 • 12–15 Mins</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-espresso">Video Lab: Runway &amp; Winter Trends</h2>
+        </div>
+        <span class="text-xs text-taupe">Watch both vertical Shorts &amp; complete Tasks A &amp; B</span>
+      </div>
+
+      <!-- Two-Column Responsive Video + Task Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- VIDEO 1 CARD & TASK A -->
+        <div class="bg-cardBg border border-sandBorder rounded-3xl p-6 space-y-6 flex flex-col">
+          <div class="space-y-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Video 01 • Listening for Trend Details</span>
+            <h3 class="text-2xl font-semibold text-espresso">Winter Fashion Trend Breakdown</h3>
+            <p class="text-xs text-taupe">Watch the Short carefully and listen for the specific fabrics and coat details mentioned.</p>
+          </div>
+
+          <!-- Responsive 9:16 Embed Container -->
+          <div class="w-full max-w-[315px] mx-auto aspect-[9/16] rounded-2xl overflow-hidden border border-sandBorder bg-espresso shadow-sm">
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/ACEDL2aC4JU"
+              title="Winter Fashion Trends Short 1"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <!-- Task A Interactive Exercises -->
+          <div class="space-y-5 pt-2 flex-1 flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="space-y-2">
+                <p class="text-sm font-semibold text-espresso">Task A1: Tick the 4 fashion details highlighted in Video 1:</p>
+                <div id="video1-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-beigeBg border border-sandBorder cursor-pointer hover:bg-warmHover">
+                    <input type="checkbox" value="fur" class="accent-terracotta w-4 h-4" />
+                    <span>Faux fur trim collars</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-beigeBg border border-sandBorder cursor-pointer hover:bg-warmHover">
+                    <input type="checkbox" value="neon" class="accent-terracotta w-4 h-4" />
+                    <span>Neon plastic raincoats</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-beigeBg border border-sandBorder cursor-pointer hover:bg-warmHover">
+                    <input type="checkbox" value="fringe" class="accent-terracotta w-4 h-4" />
+                    <span>Fringe &amp; feather textures</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-beigeBg border border-sandBorder cursor-pointer hover:bg-warmHover">
+                    <input type="checkbox" value="tapestry" class="accent-terracotta w-4 h-4" />
+                    <span>Tapestry print jackets</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-beigeBg border border-sandBorder cursor-pointer hover:bg-warmHover">
+                    <input type="checkbox" value="shorts" class="accent-terracotta w-4 h-4" />
+                    <span>Denim mini shorts</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-beigeBg border border-sandBorder cursor-pointer hover:bg-warmHover">
+                    <input type="checkbox" value="coat" class="accent-terracotta w-4 h-4" />
+                    <span>A dramatic statement coat</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Task A2: Quote Completion -->
+              <div class="p-4 rounded-2xl bg-beigeBg border border-sandBorder space-y-2">
+                <p class="text-xs font-semibold uppercase tracking-wider text-terracotta">Task A2 • Complete the Speaker’s Advice</p>
+                <p class="text-sm text-espresso leading-relaxed">
+                  “In winter, your top isn’t even going to matter because everyone is going to be looking at your
+                  <select id="video1-quote-select" class="mx-1 px-2.5 py-1 rounded-lg bg-cardBg border border-sandBorder font-semibold text-terracottaDark focus:outline-none">
+                    <option value="">-- choose --</option>
+                    <option value="shoes">running shoes</option>
+                    <option value="coat">statement coat</option>
+                    <option value="hat">baseball cap</option>
+                  </select>.”
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <button type="button" onclick="checkVideo1()" class="w-full py-2.5 rounded-full bg-espresso text-cardBg text-sm font-medium hover:bg-terracottaDark transition cursor-pointer">
+                Check Video 1 Answers
+              </button>
+              <p id="video1-feedback" class="text-xs font-medium text-center hidden"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIDEO 2 CARD & TASK B -->
+        <div class="bg-cardBg border border-sandBorder rounded-3xl p-6 space-y-6 flex flex-col">
+          <div class="space-y-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Video 02 • Visual Runway Observation</span>
+            <h3 class="text-2xl font-semibold text-espresso">10 Fall/Winter Runway Silhouettes</h3>
+            <p class="text-xs text-taupe">Watch the runway clips and notice the contrast between loose, fluffy volumes and tight leather.</p>
+          </div>
+
+          <!-- Responsive 9:16 Embed Container -->
+          <div class="w-full max-w-[315px] mx-auto aspect-[9/16] rounded-2xl overflow-hidden border border-sandBorder bg-espresso shadow-sm">
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/-wC-ybgoZmE"
+              title="10 Fashion Trends Fall/Winter Short 2"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <!-- Task B Interactive Matching Table -->
+          <div class="space-y-5 pt-2 flex-1 flex flex-col justify-between">
+            <div class="space-y-3">
+              <p class="text-sm font-semibold text-espresso">Task B: Match each runway trend from Video 2 to its B1 outfit description:</p>
+
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <div class="p-3 rounded-xl bg-beigeBg border border-sandBorder flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="font-semibold text-espresso">1. “Fluffy effect”</span>
+                  <select data-v2="fluffy" class="v2-select px-3 py-1.5 rounded-lg bg-cardBg border border-sandBorder text-espresso focus:outline-none">
+                    <option value="">Select silhouette &amp; material...</option>
+                    <option value="leather">A tight, head-to-toe black leather outfit</option>
+                    <option value="fluffy">An oversized, textured faux-fur coat</option>
+                    <option value="suit">A loose, relaxed tailored office suit</option>
+                    <option value="slip">A fitted, minimalist monochrome dress</option>
+                  </select>
+                </div>
+
+                <div class="p-3 rounded-xl bg-beigeBg border border-sandBorder flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="font-semibold text-espresso">2. “Working girl”</span>
+                  <select data-v2="suit" class="v2-select px-3 py-1.5 rounded-lg bg-cardBg border border-sandBorder text-espresso focus:outline-none">
+                    <option value="">Select silhouette &amp; material...</option>
+                    <option value="leather">A tight, head-to-toe black leather outfit</option>
+                    <option value="fluffy">An oversized, textured faux-fur coat</option>
+                    <option value="suit">A loose, relaxed tailored office suit</option>
+                    <option value="slip">A fitted, minimalist monochrome dress</option>
+                  </select>
+                </div>
+
+                <div class="p-3 rounded-xl bg-beigeBg border border-sandBorder flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="font-semibold text-espresso">3. “Cuir total” (All leather)</span>
+                  <select data-v2="leather" class="v2-select px-3 py-1.5 rounded-lg bg-cardBg border border-sandBorder text-espresso focus:outline-none">
+                    <option value="">Select silhouette &amp; material...</option>
+                    <option value="leather">A tight, head-to-toe black leather outfit</option>
+                    <option value="fluffy">An oversized, textured faux-fur coat</option>
+                    <option value="suit">A loose, relaxed tailored office suit</option>
+                    <option value="slip">A fitted, minimalist monochrome dress</option>
+                  </select>
+                </div>
+
+                <div class="p-3 rounded-xl bg-beigeBg border border-sandBorder flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="font-semibold text-espresso">4. “Court magistral”</span>
+                  <select data-v2="slip" class="v2-select px-3 py-1.5 rounded-lg bg-cardBg border border-sandBorder text-espresso focus:outline-none">
+                    <option value="">Select silhouette &amp; material...</option>
+                    <option value="leather">A tight, head-to-toe black leather outfit</option>
+                    <option value="fluffy">An oversized, textured faux-fur coat</option>
+                    <option value="suit">A loose, relaxed tailored office suit</option>
+                    <option value="slip">A fitted, minimalist monochrome dress</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <button type="button" onclick="checkVideo2()" class="w-full py-2.5 rounded-full bg-espresso text-cardBg text-sm font-medium hover:bg-terracottaDark transition cursor-pointer">
+                Check Video 2 Answers
+              </button>
+              <p id="video2-feedback" class="text-xs font-medium text-center hidden"></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="teacher-note p-4 rounded-2xl bg-sageLight border border-sage/30 text-sm text-espresso">
+        <strong>Teacher Note (Video Tasks):</strong> Both videos are short (under 60 seconds), so play each one twice: once for general visual impression, and a second time while students complete Tasks A and B. Ask: <em>“Which trend from Video 2 looks the most wearable in real life?”</em>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 8: SPEAKING                                         -->
+    <!-- ========================================================= -->
+    <section id="stage-8" data-section="8" class="scroll-mt-32 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-sandBorder pb-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Stage 08 • 10–12 Mins</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-espresso">Speaking: Runway Jury &amp; Wardrobe Debate</h2>
+        </div>
+        <span class="text-xs text-taupe">Draw a prompt card &amp; use the B1 language bank</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Interactive Prompt Card Drawer (2 cols) -->
+        <div class="lg:col-span-2 bg-cardBg border border-sandBorder rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span id="speaking-card-badge" class="text-xs font-semibold uppercase tracking-wider text-terracotta">Debate Card 1 of 5</span>
+              <button type="button" onclick="nextSpeakingCard()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-terracotta text-cardBg text-xs font-semibold hover:bg-terracottaDark transition cursor-pointer">
+                <span>Next Prompt</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </div>
+
+            <h3 id="speaking-question" class="text-2xl sm:text-3xl font-semibold text-espresso leading-snug pt-2">
+              “Oversized suits and loose trousers look stylish on the runway, but in real life they can look sloppy.” Do you agree or disagree?
+            </h3>
+            <p id="speaking-followup" class="text-sm text-taupe">
+              Follow-up: How can someone style an oversized blazer so it still looks sharp and professional?
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-sandBorder">
+            <span class="text-xs text-taupe mr-1 self-center">Target words to include:</span>
+            <span id="speaking-target-tags" class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-beigeBg border border-sandBorder text-xs font-medium text-espresso">loose / oversized</span>
+              <span class="px-2.5 py-1 rounded-full bg-beigeBg border border-sandBorder text-xs font-medium text-espresso">fitted</span>
+              <span class="px-2.5 py-1 rounded-full bg-beigeBg border border-sandBorder text-xs font-medium text-espresso">elevated basics</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Functional Language Bank (1 col) -->
+        <div class="bg-cardBg border border-sandBorder rounded-3xl p-6 space-y-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">B1 Speaking Toolkit</span>
+          <h3 class="text-xl font-semibold text-espresso">Useful Phrases</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-espresso">
+            <li class="p-2.5 rounded-xl bg-beigeBg border border-sandBorder">
+              <strong class="text-terracottaDark">Giving an opinion:</strong><br />
+              “Personally, I feel that… / From my point of view…”
+            </li>
+            <li class="p-2.5 rounded-xl bg-beigeBg border border-sandBorder">
+              <strong class="text-terracottaDark">Evaluating fit:</strong><br />
+              “It looks a bit too <em>tight / loose</em> for everyday wear.”
+            </li>
+            <li class="p-2.5 rounded-xl bg-beigeBg border border-sandBorder">
+              <strong class="text-terracottaDark">Styling advice:</strong><br />
+              “I’d pair that with <em>elevated basics</em> so it doesn’t look too heavy.”
+            </li>
+            <li class="p-2.5 rounded-xl bg-beigeBg border border-sandBorder">
+              <strong class="text-terracottaDark">Expressing preference:</strong><br />
+              “I’m definitely drawn to <em>textured</em> fabrics rather than bright prints.”
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 9: WRAP-UP & EXIT TICKET                            -->
+    <!-- ========================================================= -->
+    <section id="stage-9" data-section="9" class="scroll-mt-32 space-y-6 pb-12">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-sandBorder pb-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Stage 09 • 5 Mins</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-espresso">Wrap-up: Can-Do Check &amp; 3-2-1 Exit Ticket</h2>
+        </div>
+        <span class="text-xs text-taupe">Reflect &amp; export your lesson notes</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Self-Assessment Can-Do Checklist -->
+        <div class="bg-cardBg border border-sandBorder rounded-3xl p-6 sm:p-8 space-y-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Self-Assessment</span>
+            <h3 class="text-2xl font-semibold text-espresso">B1 Learning Outcomes</h3>
+            <p class="text-xs text-taupe">Tick the statements you feel confident about after today’s lesson:</p>
+          </div>
+
+          <div class="space-y-3 text-sm text-espresso">
+            <label class="flex items-start gap-3 p-3 rounded-2xl bg-beigeBg border border-sandBorder cursor-pointer hover:bg-warmHover">
+              <input type="checkbox" class="mt-0.5 accent-sage w-4 h-4" />
+              <span>I can contrast <strong>loose / oversized</strong> silhouettes with <strong>tight / fitted</strong> garments.</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-2xl bg-beigeBg border border-sandBorder cursor-pointer hover:bg-warmHover">
+              <input type="checkbox" class="mt-0.5 accent-sage w-4 h-4" />
+              <span>I can describe modern textures and details like <strong>faux fur trim</strong>, <strong>fringe</strong>, and <strong>tapestry print</strong>.</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-2xl bg-beigeBg border border-sandBorder cursor-pointer hover:bg-warmHover">
+              <input type="checkbox" class="mt-0.5 accent-sage w-4 h-4" />
+              <span>I can explain how <strong>monochrome</strong> styling and a <strong>statement coat</strong> elevate simple basics.</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-2xl bg-beigeBg border border-sandBorder cursor-pointer hover:bg-warmHover">
+              <input type="checkbox" class="mt-0.5 accent-sage w-4 h-4" />
+              <span>I can express and justify my opinions about current runway and street-style trends.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 3-2-1 Exit Ticket -->
+        <div class="bg-cardBg border border-sandBorder rounded-3xl p-6 sm:p-8 space-y-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Exit Ticket</span>
+            <h3 class="text-2xl font-semibold text-espresso">Your 3–2–1 Style Summary</h3>
+            <p class="text-xs text-taupe">Write your takeaways below and copy them to your notebook or chat.</p>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div>
+              <label class="block text-xs font-semibold text-espresso mb-1">3 new fashion words I want to remember:</label>
+              <input id="exit-3" type="text" placeholder="e.g., faux fur trim, monochrome, statement coat" class="w-full px-3.5 py-2 rounded-xl bg-beigeBg border border-sandBorder text-sm focus:outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-espresso mb-1">2 trends from today’s videos or article I like:</label>
+              <input id="exit-2" type="text" placeholder="e.g., oversized tailored suits, leather trench coats" class="w-full px-3.5 py-2 rounded-xl bg-beigeBg border border-sandBorder text-sm focus:outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-espresso mb-1">1 outfit combination I want to try this season:</label>
+              <textarea id="exit-1" rows="2" placeholder="e.g., An oversized beige coat over fitted black elevated basics..." class="w-full px-3.5 py-2 rounded-xl bg-beigeBg border border-sandBorder text-sm focus:outline-none focus:border-terracotta"></textarea>
+            </div>
+          </div>
+
+          <button type="button" onclick="copyExitTicket()" class="w-full py-2.5 rounded-full bg-espresso text-cardBg text-sm font-medium hover:bg-terracottaDark transition cursor-pointer">
+            Copy Summary to Clipboard
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Homework Extension in Teacher Note -->
+      <div class="teacher-note p-4 rounded-2xl bg-sageLight border border-sage/30 text-sm text-espresso">
+        <strong>Suggested Homework Extension:</strong> Ask the student to find one photo of an outfit they admire (from Pinterest, a magazine, or their own wardrobe) and record a 60-second voice note or write a 100-word caption describing its silhouette, textures, and color palette using at least 6 target terms.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-sandBorder bg-cardBg py-6 text-center text-xs text-taupe">
+    <div class="max-w-5xl mx-auto px-4">
+      <span>B1 English Lesson Module • Modern Style &amp; Describing Clothes • Designed for Interactive &amp; Online Teaching</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE LESSON LOGIC                                  -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. Vocabulary Data (10 Target B1 Words)
+    const vocabList = [
+      {
+        term: 'loose / oversized',
+        phonetic: '/luːs/ • /ˌəʊvəˈsaɪzd/',
+        pos: 'adj.',
+        definition: 'Generously cut with extra room; intentionally larger than standard size for comfort and volume.',
+        example: 'She balanced her oversized wool blazer with slim trousers.'
+      },
+      {
+        term: 'tight / fitted',
+        phonetic: '/taɪt/ • /ˈfɪtɪd/',
+        pos: 'adj.',
+        definition: 'Close-fitting to the body, showing your natural silhouette without loose fabric.',
+        example: 'A fitted ribbed top works well underneath a bulky jacket.'
+      },
+      {
+        term: 'textured',
+        phonetic: '/ˈtekstʃəd/',
+        pos: 'adj.',
+        definition: 'Having a rich, tactile surface you can feel, such as chunky knit, bouclé, or corduroy.',
+        example: 'Textured fabrics make simple neutral outfits look expensive.'
+      },
+      {
+        term: 'faux fur trim',
+        phonetic: '/ˌfəʊ ˈfɜː trɪm/',
+        pos: 'noun phrase',
+        definition: 'Decorative artificial fur sewn along the collar, cuffs, or edges of a coat or jacket.',
+        example: 'Vintage coats with faux fur trim are huge this winter.'
+      },
+      {
+        term: 'fringe / tassel',
+        phonetic: '/frɪndʒ/ • /ˈtæsəl/',
+        pos: 'noun',
+        definition: 'Decorative hanging threads or strips of fabric/leather that sway when you move.',
+        example: 'Her suede bag had long fringe along the bottom edge.'
+      },
+      {
+        term: 'statement coat',
+        phonetic: '/ˈsteɪtmənt kəʊt/',
+        pos: 'noun phrase',
+        definition: 'A bold, eye-catching coat that acts as the centerpiece of an entire outfit.',
+        example: 'You can wear plain jeans if you own a great statement coat.'
+      },
+      {
+        term: 'elevated basics',
+        phonetic: '/ˈelɪveɪtɪd ˈbeɪsɪks/',
+        pos: 'noun phrase',
+        definition: 'Everyday essentials (like a white tee or straight jeans) upgraded with superior fabric or cut.',
+        example: 'Her capsule wardrobe is built around elevated basics in beige and black.'
+      },
+      {
+        term: 'tapestry print',
+        phonetic: '/ˈtæpəstri prɪnt/',
+        pos: 'noun phrase',
+        definition: 'An intricate, woven floral or vintage pattern inspired by classic wall tapestries.',
+        example: 'He wore a structured tapestry print jacket over a plain black shirt.'
+      },
+      {
+        term: 'monochrome',
+        phonetic: '/ˈmɒnəkrəʊm/',
+        pos: 'adj. / noun',
+        definition: 'Dressing in a single color—or different shades of the same color—from head to toe.',
+        example: 'A monochrome cream outfit looks effortlessly chic.'
+      },
+      {
+        term: 'leather',
+        phonetic: '/ˈleðə/',
+        pos: 'noun / adj.',
+        definition: 'Smooth, durable material made from animal hide (or vegan alternatives) for jackets and boots.',
+        example: 'Runway shows featured all-black leather trench coats and boots.'
+      }
+    ];
+
+    // 2. Controlled Practice Questions
+    const controlledData = [
+      {
+        before: '1. Because her jeans were very wide and',
+        answer: 'loose',
+        options: ['loose', 'tight', 'monochrome'],
+        after: ', she chose a neat, tucked-in T-shirt on top.'
+      },
+      {
+        before: '2. When you dress in a',
+        answer: 'monochrome',
+        options: ['fringe', 'monochrome', 'tapestry print'],
+        after: 'palette—such as all espresso brown—you immediately look taller and more put-together.'
+      },
+      {
+        before: '3. In January, nobody sees your sweater, so investing in a dramatic',
+        answer: 'statement coat',
+        options: ['elevated basics', 'statement coat', 'fitted'],
+        after: 'is the smartest winter strategy.'
+      },
+      {
+        before: '4. This long wool coat has soft',
+        answer: 'faux fur trim',
+        options: ['faux fur trim', 'leather', 'loose'],
+        after: 'around the collar and wrists for a vintage 1970s vibe.'
+      },
+      {
+        before: '5. A heavy cable-knit sweater feels much more',
+        answer: 'textured',
+        options: ['tight', 'textured', 'monochrome'],
+        after: 'and cozy than a flat cotton shirt.'
+      },
+      {
+        before: '6. Every time she walked across the room, the',
+        answer: 'fringe',
+        options: ['fringe', 'leather', 'elevated basics'],
+        after: 'on her jacket swayed gracefully.'
+      },
+      {
+        before: '7. Instead of buying trendy party tops, she spends her budget on',
+        answer: 'elevated basics',
+        options: ['tapestry print', 'elevated basics', 'fringe'],
+        after: 'like crisp organic tees and tailored trousers.'
+      },
+      {
+        before: '8. That jacket features an antique floral',
+        answer: 'tapestry print',
+        options: ['tapestry print', 'tight', 'faux fur trim'],
+        after: 'that looks like a piece of museum art.'
+      }
+    ];
+
+    // 3. Reading Comprehension Questions
+    const readingQuestions = [
+      {
+        q: '1. According to the article, modern stylists prefer loud brand logos over fabric quality.',
+        answer: 'False',
+        explanation: 'False — The article states that stylists focus on silhouette and texture instead of chasing loud logos.'
+      },
+      {
+        q: '2. Pairing an oversized blazer with a fitted top is recommended to create balanced proportions.',
+        answer: 'True',
+        explanation: 'True — Paragraph 2 calls balancing loose/oversized pieces with fitted/tight ones the "golden rule".'
+      },
+      {
+        q: '3. Wearing monochrome outfits means combining at least four bright neon colors.',
+        answer: 'False',
+        explanation: 'False — Monochrome means dressing head-to-toe in a single color or palette (like sand, brown, or black).'
+      },
+      {
+        q: '4. Faux fur trim and tapestry prints are mentioned as examples of cold-weather trends.',
+        answer: 'True',
+        explanation: 'True — Paragraph 4 highlights both details along with fringe and statement coats.'
+      },
+      {
+        q: '5. The author believes leather trench coats are too expensive for most B1 students.',
+        answer: 'Not Given',
+        explanation: 'Not Given — The article mentions leather trench coats looking rich, but never discusses their price.'
+      }
+    ];
+
+    // 4. Speaking Prompt Deck
+    const speakingDeck = [
+      {
+        q: '“Oversized suits and loose trousers look stylish on the runway, but in real life they can look sloppy.” Do you agree or disagree?',
+        followup: 'Follow-up: How can someone style an oversized blazer so it still looks sharp and professional?',
+        tags: ['loose / oversized', 'fitted', 'elevated basics']
+      },
+      {
+        q: 'Would you rather own ten affordable basic jackets or one unforgettable statement coat with faux fur trim?',
+        followup: 'Follow-up: What makes a coat timeless rather than just a one-season trend?',
+        tags: ['statement coat', 'faux fur trim', 'elevated basics']
+      },
+      {
+        q: 'All-black monochrome and all-leather outfits (“Cuir total”) are huge on the runway. Could you wear this look in your daily life?',
+        followup: 'Follow-up: How does mixing textures (like leather + chunky knit) improve an all-black outfit?',
+        tags: ['monochrome', 'leather', 'textured']
+      },
+      {
+        q: 'Do you enjoy decorative movement in clothes—like fringe, tassels, or bold tapestry prints—or do you prefer clean minimalism?',
+        followup: 'Follow-up: Which occasion is best for wearing statement textures or vintage prints?',
+        tags: ['fringe / tassel', 'tapestry print', 'textured']
+      },
+      {
+        q: 'How has your personal style changed over the last five years? Do you wear tighter or looser silhouettes now?',
+        followup: 'Follow-up: Do social media videos (like TikTok or YouTube Shorts) influence what you buy?',
+        tags: ['tight / fitted', 'loose / oversized', 'monochrome']
+      }
+    ];
+
+    // Initialize UI on Load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFlashcards();
+      renderControlledPractice();
+      renderStylistChecklist();
+      renderReadingQuiz();
+      setupScrollTracking();
+    });
+
+    // Teacher Mode Toggle
+    function toggleTeacherMode() {
+      const body = document.body;
+      const btn = document.getElementById('teacher-toggle-btn');
+      const label = document.getElementById('teacher-toggle-text');
+      const isTeacher = body.classList.toggle('teacher-mode');
+      btn.setAttribute('aria-pressed', isTeacher);
+      if (isTeacher) {
+        btn.classList.add('bg-sageLight', 'border-sage', 'text-sage');
+        label.textContent = 'Teacher Notes: ON';
+        showToast('Teacher Notes & Answer Keys unlocked');
+      } else {
+        btn.classList.remove('bg-sageLight', 'border-sage', 'text-sage');
+        label.textContent = 'Teacher Notes';
+      }
+    }
+
+    // Toast Helper
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      banner.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        banner.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // Stage 1: Polls
+    function selectPoll(pollId, btn, feedbackText) {
+      const container = document.getElementById(pollId);
+      container.querySelectorAll('button').forEach(b => {
+        b.classList.remove('border-terracotta', 'bg-terracotta/10', 'text-espresso');
+      });
+      btn.classList.add('border-terracotta', 'bg-terracotta/10', 'text-espresso');
+      const feedbackEl = container.parentElement.querySelector('.poll-feedback');
+      feedbackEl.textContent = feedbackText;
+      feedbackEl.classList.remove('hidden');
+    }
+
+    // Stage 2: Moodboard Match
+    let selectedLeft = null;
+    let matchedCount = 0;
+
+    function selectMoodLeft(el) {
+      if (el.dataset.solved === 'true') return;
+      document.querySelectorAll('.mood-left').forEach(btn => {
+        if (btn.dataset.solved !== 'true') {
+          btn.classList.remove('border-terracotta', 'ring-2', 'ring-terracotta/30');
+        }
+      });
+      selectedLeft = el;
+      el.classList.add('border-terracotta', 'ring-2', 'ring-terracotta/30');
+    }
+
+    function selectMoodRight(el) {
+      if (!selectedLeft || el.dataset.solved === 'true') {
+        if (!selectedLeft) showToast('First select an aesthetic on the left!');
+        return;
+      }
+      if (selectedLeft.dataset.match === el.dataset.match) {
+        selectedLeft.dataset.solved = 'true';
+        el.dataset.solved = 'true';
+        selectedLeft.classList.remove('border-terracotta', 'ring-2', 'ring-terracotta/30', 'bg-beigeBg');
+        el.classList.remove('bg-beigeBg');
+        selectedLeft.classList.add('bg-sageLight', 'border-sage', 'opacity-85');
+        el.classList.add('bg-sageLight', 'border-sage', 'opacity-85');
+        selectedLeft = null;
+        matchedCount++;
+        document.getElementById('mood-count').textContent = matchedCount;
+        if (matchedCount === 4) {
+          showToast('All 4 modern style aesthetics matched!');
+        }
+      } else {
+        el.classList.add('border-red-400', 'bg-red-50');
+        setTimeout(() => {
+          el.classList.remove('border-red-400', 'bg-red-50');
+        }, 650);
+      }
+    }
+
+    function resetMoodboard() {
+      selectedLeft = null;
+      matchedCount = 0;
+      document.getElementById('mood-count').textContent = '0';
+      document.querySelectorAll('.mood-left, .mood-right').forEach(btn => {
+        delete btn.dataset.solved;
+        btn.classList.remove('bg-sageLight', 'border-sage', 'opacity-85', 'border-terracotta', 'ring-2', 'ring-terracotta/30');
+        btn.classList.add('bg-beigeBg');
+      });
+    }
+
+    // Stage 3A: Render Flip Flashcards
+    function renderFlashcards() {
+      const grid = document.getElementById('flashcards-grid');
+      grid.innerHTML = vocabList.map((item, idx) => `
+        <div class="perspective-1000 h-52 cursor-pointer group" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
+          <div class="card-inner relative w-full h-full transform-style-3d">
+            <!-- Front -->
+            <div class="backface-hidden absolute inset-0 bg-cardBg border border-sandBorder group-hover:border-terracotta rounded-2xl p-4 flex flex-col justify-between shadow-2xs">
+              <div class="flex items-center justify-between text-[11px] text-taupe">
+                <span>0${idx + 1}</span>
+                <span class="italic">${item.pos}</span>
+              </div>
+              <div class="text-center space-y-1 my-auto">
+                <h4 class="font-editorial text-2xl font-semibold text-espresso leading-tight">${item.term}</h4>
+                <p class="text-xs text-terracotta font-mono">${item.phonetic}</p>
+              </div>
+              <p class="text-[11px] text-center text-taupe">Tap to flip ↻</p>
+            </div>
+            <!-- Back -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-espresso text-cardBg rounded-2xl p-4 flex flex-col justify-between">
+              <div class="space-y-1.5">
+                <span class="text-[10px] uppercase tracking-wider text-terracotta font-semibold">${item.term}</span>
+                <p class="text-xs leading-relaxed text-cardBg/95">${item.definition}</p>
+              </div>
+              <p class="text-[11px] italic text-sandBorder border-t border-taupe/40 pt-2">“${item.example}”</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    let allFlipped = false;
+    function flipAllCards() {
+      allFlipped = !allFlipped;
+      document.querySelectorAll('.card-inner').forEach(card => {
+        card.classList.toggle('rotate-y-180', allFlipped);
+      });
+    }
+
+    // Stage 3B: Controlled Practice
+    function renderControlledPractice() {
+      const container = document.getElementById('controlled-questions');
+      container.innerHTML = controlledData.map((item, idx) => `
+        <div class="p-3.5 rounded-2xl bg-beigeBg border border-sandBorder flex flex-wrap items-center gap-1.5 leading-relaxed" id="ctrl-row-${idx}">
+          <span>${item.before}</span>
+          <select id="ctrl-select-${idx}" class="px-3 py-1 rounded-lg bg-cardBg border border-sandBorder font-semibold text-terracottaDark focus:outline-none">
+            <option value="">-- select --</option>
+            ${item.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+          </select>
+          <span>${item.after}</span>
+          <span class="teacher-note ml-auto text-xs font-semibold text-sage">[Key: ${item.answer}]</span>
+        </div>
+      `).join('');
+    }
+
+    function checkControlled() {
+      let score = 0;
+      controlledData.forEach((item, idx) => {
+        const select = document.getElementById(`ctrl-select-${idx}`);
+        const row = document.getElementById(`ctrl-row-${idx}`);
+        row.classList.remove('border-sage', 'bg-sageLight', 'border-red-400', 'bg-red-50');
+        if (select.value === item.answer) {
+          score++;
+          row.classList.add('border-sage', 'bg-sageLight');
+        } else {
+          row.classList.add('border-red-400', 'bg-red-50');
+        }
+      });
+      const badge = document.getElementById('controlled-score');
+      badge.textContent = `Score: ${score} / ${controlledData.length}`;
+      badge.classList.remove('hidden');
+      showToast(`Controlled Practice: ${score} out of ${controlledData.length} correct!`);
+    }
+
+    function resetControlled() {
+      controlledData.forEach((_, idx) => {
+        document.getElementById(`ctrl-select-${idx}`).value = '';
+        const row = document.getElementById(`ctrl-row-${idx}`);
+        row.classList.remove('border-sage', 'bg-sageLight', 'border-red-400', 'bg-red-50');
+      });
+      document.getElementById('controlled-score').classList.add('hidden');
+    }
+
+    // Stage 3D: Stylist Checklist & Timer
+    function renderStylistChecklist() {
+      const container = document.getElementById('stylist-checklist');
+      container.innerHTML = vocabList.map(v => `
+        <button type="button" onclick="this.classList.toggle('bg-sage'); this.classList.toggle('text-cardBg'); this.classList.toggle('border-sage')" class="px-3 py-1 rounded-full text-xs font-medium bg-cardBg border border-sandBorder text-espresso transition cursor-pointer">
+          ${v.term}
+        </button>
+      `).join('');
+    }
+
+    let timerInterval = null;
+    let secondsLeft = 90;
+    function toggleTimer() {
+      const btn = document.getElementById('timer-btn');
+      const display = document.getElementById('timer-display');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Resume';
+      } else {
+        if (secondsLeft <= 0) secondsLeft = 90;
+        btn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          secondsLeft--;
+          const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+          const secs = String(secondsLeft % 60).padStart(2, '0');
+          display.textContent = `${mins}:${secs}`;
+          if (secondsLeft <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Restart';
+            showToast('Time is up! Great stylist pitch.');
+          }
+        }, 1000);
+      }
+    }
+
+    // Stage 6: Reading Comprehension Quiz
+    function renderReadingQuiz() {
+      const container = document.getElementById('reading-quiz-container');
+      container.innerHTML = readingQuestions.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-beigeBg border border-sandBorder space-y-2.5" id="read-card-${idx}">
+          <p class="text-sm font-medium text-espresso">${item.q}</p>
+          <div class="flex flex-wrap gap-2">
+            ${['True', 'False', 'Not Given'].map(choice => `
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cardBg border border-sandBorder text-xs font-medium cursor-pointer hover:bg-warmHover">
+                <input type="radio" name="read-q-${idx}" value="${choice}" class="accent-terracotta" />
+                <span>${choice}</span>
+              </label>
+            `).join('')}
+          </div>
+          <p id="read-exp-${idx}" class="text-xs text-sage font-medium hidden">${item.explanation}</p>
+          <p class="teacher-note text-xs font-semibold text-sage">Answer: ${item.answer}</p>
+        </div>
+      `).join('');
+    }
+
+    function checkReadingQuiz() {
+      let score = 0;
+      readingQuestions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="read-q-${idx}"]:checked`);
+        const card = document.getElementById(`read-card-${idx}`);
+        const exp = document.getElementById(`read-exp-${idx}`);
+        card.classList.remove('border-sage', 'border-red-400');
+        exp.classList.remove('hidden');
+        if (selected && selected.value === item.answer) {
+          score++;
+          card.classList.add('border-sage');
+        } else {
+          card.classList.add('border-red-400');
+        }
+      });
+      const badge = document.getElementById('reading-score');
+      badge.textContent = `Score: ${score} / ${readingQuestions.length}`;
+      badge.classList.remove('hidden');
+    }
+
+    function resetReadingQuiz() {
+      readingQuestions.forEach((_, idx) => {
+        document.querySelectorAll(`input[name="read-q-${idx}"]`).forEach(r => r.checked = false);
+        document.getElementById(`read-card-${idx}`).classList.remove('border-sage', 'border-red-400');
+        document.getElementById(`read-exp-${idx}`).classList.add('hidden');
+      });
+      document.getElementById('reading-score').classList.add('hidden');
+    }
+
+    // Stage 7: Video 1 Check
+    function checkVideo1() {
+      const expected = ['fur', 'fringe', 'tapestry', 'coat'];
+      const checked = Array.from(document.querySelectorAll('#video1-checklist input:checked')).map(i => i.value);
+      const quoteVal = document.getElementById('video1-quote-select').value;
+      const isChecklistCorrect = expected.length === checked.length && expected.every(val => checked.includes(val));
+      const isQuoteCorrect = quoteVal === 'coat';
+
+      const fb = document.getElementById('video1-feedback');
+      fb.classList.remove('hidden', 'text-sage', 'text-red-600');
+      if (isChecklistCorrect && isQuoteCorrect) {
+        fb.textContent = 'Spot on! Faux fur trim, fringe/feathers, tapestry print, and a statement coat are all featured.';
+        fb.classList.add('text-sage');
+      } else {
+        fb.textContent = 'Almost! Check the 4 vintage-inspired winter details (fur, fringe, tapestry, statement coat).';
+        fb.classList.add('text-red-600');
+      }
+    }
+
+    // Stage 7: Video 2 Check
+    function checkVideo2() {
+      const selects = document.querySelectorAll('.v2-select');
+      let correct = 0;
+      selects.forEach(sel => {
+        sel.classList.remove('border-sage', 'border-red-400');
+        if (sel.value === sel.dataset.v2) {
+          correct++;
+          sel.classList.add('border-sage');
+        } else {
+          sel.classList.add('border-red-400');
+        }
+      });
+      const fb = document.getElementById('video2-feedback');
+      fb.classList.remove('hidden', 'text-sage', 'text-red-600');
+      if (correct === selects.length) {
+        fb.textContent = '4 / 4 Correct! You spotted every silhouette contrast on the runway.';
+        fb.classList.add('text-sage');
+      } else {
+        fb.textContent = `${correct} / 4 Correct. Re-check the highlighted dropdowns above.`;
+        fb.classList.add('text-red-600');
+      }
+    }
+
+    // Stage 8: Speaking Deck Navigation
+    let currentSpeakingIdx = 0;
+    function nextSpeakingCard() {
+      currentSpeakingIdx = (currentSpeakingIdx + 1) % speakingDeck.length;
+      const item = speakingDeck[currentSpeakingIdx];
+      document.getElementById('speaking-card-badge').textContent = `Debate Card ${currentSpeakingIdx + 1} of ${speakingDeck.length}`;
+      document.getElementById('speaking-question').textContent = item.q;
+      document.getElementById('speaking-followup').textContent = item.followup;
+      document.getElementById('speaking-target-tags').innerHTML = item.tags.map(t =>
+        `<span class="px-2.5 py-1 rounded-full bg-beigeBg border border-sandBorder text-xs font-medium text-espresso">${t}</span>`
+      ).join('');
+    }
+
+    // Stage 9: Copy Exit Ticket Summary (using execCommand fallback for iFrame safety)
+    function copyExitTicket() {
+      const w3 = document.getElementById('exit-3').value || '(not filled)';
+      const t2 = document.getElementById('exit-2').value || '(not filled)';
+      const o1 = document.getElementById('exit-1').value || '(not filled)';
+
+      const summary = `B1 English Lesson — Modern Style & Describing Clothes\n• 3 New Words: ${w3}\n• 2 Trends I Like: ${t2}\n• 1 Outfit Idea: ${o1}`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = summary;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('3–2–1 Exit Ticket copied to clipboard!');
+    }
+
+    // Scroll Progress & Active Stage Pill Highlighting
+    function setupScrollTracking() {
+      const sections = document.querySelectorAll('section[data-section]');
+      const pills = document.querySelectorAll('.stage-pill');
+      const bar = document.getElementById('scroll-progress-bar');
+      const label = document.getElementById('progress-label');
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(8, (scrollTop / docHeight) * 100)) : 11;
+        bar.style.width = `${pct}%`;
+
+        let activeStage = '1';
+        sections.forEach(sec => {
+          const top = sec.offsetTop - 180;
+          if (scrollTop >= top) {
+            activeStage = sec.dataset.section;
+          }
+        });
+
+        label.textContent = `Stage ${activeStage} / 9`;
+        pills.forEach(pill => {
+          if (pill.dataset.stage === activeStage) {
+            pill.classList.remove('bg-cardBg', 'text-taupe', 'border', 'border-sandBorder');
+            pill.classList.add('bg-espresso', 'text-cardBg');
+          } else {
+            pill.classList.remove('bg-espresso', 'text-cardBg');
+            pill.classList.add('bg-cardBg', 'text-taupe', 'border', 'border-sandBorder');
+          }
+        });
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
